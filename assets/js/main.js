@@ -1108,11 +1108,35 @@ document.addEventListener('DOMContentLoaded', () => {
       addDecoration(section.parentElement, 'xmas-divider ' + name);
       section.after(section.parentElement.lastElementChild);
     });
-    const footer = document.querySelector('.footer');
-    if (footer) {
-      addDecoration(footer, 'xmas-village');
-      footer.prepend(footer.lastElementChild);
-    }
+  }
+
+  // Prebuilts page: garland and baubles on the header, holly below it
+  const shop = document.querySelector('.pb-layout');
+  const shopHeader = shop && document.querySelector('.page-header');
+  if (shopHeader) {
+    style.textContent +=
+      '.xmas-shop{position:relative;padding-top:calc(var(--nav-h) + 92px)}' +
+      '.xmas-shop .xmas-garland{top:calc(var(--nav-h) + 18px)}' +
+      '.xmas-shop .xmas-bauble{top:calc(var(--nav-h) + 40px);translate:none;scale:1}' +
+      '@media(max-width:768px){.xmas-shop .xmas-bauble{scale:.65;transform-origin:top center}' +
+      '}';
+    shopHeader.classList.add('xmas-shop');
+    addDecoration(shopHeader, 'xmas-garland');
+    [['left:4%', 26, 50, red], ['left:12%', 34, 96, gold], ['right:12%', 30, 84, gold], ['right:4%', 34, 54, red]]
+      .forEach(([side, size, string, art], i) => {
+        // the longer strings are left off narrow screens, where they would cross the text
+        addDecoration(shopHeader, 'xmas-bauble' + (i === 1 || i === 2 ? ' xmas-wide' : ''),
+          side + ';--size:' + size + 'px;--string:' + string + 'px;--art:' + art.replace(/;/g, '%3B'));
+      });
+    style.textContent += '@media(max-width:768px){.xmas-wide{display:none}}';
+    addDecoration(shopHeader.parentElement, 'xmas-divider xmas-holly');
+    shopHeader.after(shopHeader.parentElement.lastElementChild);
+  }
+
+  const footer = document.querySelector('.footer');
+  if (footer && (buildSection || shop)) {
+    addDecoration(footer, 'xmas-village');
+    footer.prepend(footer.lastElementChild);
   }
 
   // Snowfall on the hero, skipped for visitors who prefer reduced motion
