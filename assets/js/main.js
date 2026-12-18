@@ -863,7 +863,7 @@ document.addEventListener('DOMContentLoaded', () => {
     '.cb-steps-card{position:relative}' +
     '.cb-steps-card::before{content:"";position:absolute;left:4px;right:4px;top:-9px;height:20px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 40px,#000 calc(100% - 40px),transparent);mask-image:linear-gradient(90deg,transparent,#000 40px,#000 calc(100% - 40px),transparent);z-index:3;pointer-events:none;background:' + snowCap + ' repeat-x}' +
     '.custom-build-section,.series-section,.contact-section{background-image:' + pattern + '}' +
-    '@media(max-width:900px){.xmas-bauble{display:none}}';
+    '@media(max-width:900px){.xmas-bauble{scale:.65;transform-origin:top center;translate:26px -10px}}';
 
   const buildSection = document.querySelector('.custom-build-section');
   if (buildSection) {
@@ -872,6 +872,136 @@ document.addEventListener('DOMContentLoaded', () => {
     [['22%', 26, 70, red], ['15%', 34, 112, gold], ['8%', 28, 86, red]].forEach(([right, size, string, art]) => {
       addDecoration(inner, 'xmas-bauble', 'right:' + right + ';--size:' + size + 'px;--string:' + string + 'px;--art:' + art.replace(/;/g, '%3B'));
     });
+  }
+
+  // One piece of decoration for each remaining homepage section
+  const svg = (w, h, body) => svgUrl("<svg xmlns='http://www.w3.org/2000/svg' width='" + w + "' height='" + h +
+    "' viewBox='0 0 " + w + ' ' + h + "'>" + body + '</svg>');
+  const dot = (x, y, r, fill) => "<circle cx='" + x + "' cy='" + y + "' r='" + r + "' fill='" + fill + "'/>";
+  const shape = (d, fill, extra) => "<path d='" + d + "' fill='" + fill + "' " + (extra || '') + "/>";
+  const line = (d, colour, width) => shape(d, 'none', "stroke='" + colour + "' stroke-width='" + width +
+    "' stroke-linecap='round' stroke-linejoin='round'");
+
+  // Prebuilts, "Ready to Ship": Santa's sleigh in flight
+  const reindeer = (x, y, nose) => "<g transform='translate(" + x + ' ' + y + ")'>" +
+    line('M14 33L5 41L0 39M19 35L15 45L9 47M40 33L49 40L56 39M36 35L42 45L49 47', '#c9924a', 3) +
+    shape('M10 31C11 23 24 23 33 25L42 14C43 10 49 9 52 12L60 17C61 20 57 22 53 21L49 20L44 32C38 40 16 40 10 31Z', '#c9924a') +
+    line('M46 11L43 3L37 1M43 3L46 0M50 11L53 3L59 2M53 3L52 0M11 28L6 24', '#ffe0a3', 2) +
+    dot(50, 15, 1.3, '#201308') + (nose ? dot(60, 18, 3.2, '#ff3c5f') : dot(59, 18, 1.8, '#4a2c12')) + '</g>';
+  const sleigh = svg(300, 84,
+    line('M96 56Q130 62 150 44M150 44Q190 56 222 34', '#ffd27a', 1.2) +
+    // sack and Santa
+    shape('M22 45C10 42 12 24 26 24C24 18 36 17 35 24C48 24 50 40 44 47Z', '#2f8a4c') +
+    shape('M52 48C50 34 56 28 64 29C72 30 76 38 76 48Z', '#d81f34') +
+    dot(65, 24, 7, '#f2c29b') + shape('M59 27C59 37 72 38 72 27C68 30 63 30 59 27Z', '#fff') +
+    shape('M57 20C60 9 70 9 73 19L52 13Z', '#d81f34') + line('M58 20H73', '#fff', 3.5) + dot(52, 13, 3, '#fff') +
+    line('M70 36L94 44', '#d81f34', 5) + dot(96, 45, 3, '#2f8a4c') +
+    // sleigh body and runner
+    shape('M8 40C14 46 24 47 34 45H74C84 45 92 40 94 33C104 40 100 62 82 64H30C16 62 9 52 8 40Z', '#c4182d',
+      "stroke='#ffd27a' stroke-width='2'") +
+    line('M34 64L31 72M74 64L77 72M12 70Q16 76 26 74H92Q106 73 104 62', '#ffd27a', 3) +
+    reindeer(146, 26) + reindeer(218, 12, true) +
+    [[4, 66, 1.8], [2, 52, 1.2], [14, 79, 1.2], [118, 72, 1.6], [134, 60, 1], [126, 30, 1.4], [206, 66, 1.2], [288, 52, 1.5]]
+      .map(([x, y, r]) => dot(x, y, r, '#ffe9b0')).join(''));
+
+  // Series: a decorated tree, with a second layer of lights that twinkle
+  const treeLights = [[50, 34], [40, 52], [63, 56], [30, 72], [53, 76], [73, 80], [22, 96], [44, 100], [66, 102], [82, 96]];
+  const tree = svg(104, 130,
+    shape('M45 108H59V122H45Z', '#6b4226') +
+    ["M52 56L92 108Q72 118 52 108Q32 118 12 108Z", "M52 34L84 82Q68 91 52 82Q36 91 20 82Z", "M52 14L75 56Q64 63 52 56Q40 63 29 56Z"]
+      .map((d, i) => shape(d, ['#14532d', '#1b6b39', '#238048'][i])).join('') +
+    line('M36 48Q55 56 68 44M27 76Q56 90 76 68M20 101Q54 112 81 86', '#ffd27a', 2) +
+    shape('M52 1L55.5 10L65 10.5L57.5 16.5L60 26L52 20.5L44 26L46.5 16.5L39 10.5L48.5 10Z', '#ffd45e') +
+    shape('M20 116H38V130H20Z', '#c4182d') + line('M29 116V130M29 116C22 108 20 117 29 116C38 117 36 108 29 116', '#ffd27a', 2) +
+    shape('M66 112H86V130H66Z', '#e9eef8') + line('M76 112V130M76 112C69 104 67 113 76 112C85 113 83 104 76 112', '#d81f34', 2) +
+    shape('M6 130Q52 121 100 130Z', '#e9eef8'));
+  const treeGlow = svg(104, 130, treeLights.map(([x, y], i) =>
+    dot(x, y, 6, ['#ff3c5f', '#ffd27a', '#5ec8ff'][i % 3] + "' opacity='.3") +
+    dot(x, y, 3, ['#ff3c5f', '#ffd27a', '#5ec8ff'][i % 3])).join(''));
+
+  // Home service: a snowman technician
+  const snowman = svg(96, 118,
+    "<defs><radialGradient id='s' cx='.35' cy='.3' r='.8'><stop offset='.4' stop-color='#fff'/>" +
+    "<stop offset='1' stop-color='#a9b8d4'/></radialGradient></defs>" +
+    line('M30 66L10 52M14 55L13 46M66 66L82 58', '#8a5a33', 3) +
+    // wrench
+    line('M82 70V42', '#b8c2d4', 5) + line('M76 31Q73 42 82 43Q91 42 88 31', '#b8c2d4', 5) +
+    dot(48, 90, 26, 'url(#s)') + dot(48, 56, 19, 'url(#s)') + dot(48, 30, 15, 'url(#s)') +
+    dot(43, 27, 2, '#1b2233') + dot(54, 27, 2, '#1b2233') + shape('M48 31L64 34L48 37Z', '#ff8a2a') +
+    dot(48, 55, 2.4, '#1b2233') + dot(48, 65, 2.4, '#1b2233') +
+    shape('M32 41Q48 50 64 41L65 48Q48 57 31 48Z', '#d81f34') + shape('M56 49L66 70L57 72L50 52Z', '#b3132a') +
+    shape('M33 20C36 2 58 0 70 18L62 20Z', '#d81f34') + line('M34 19Q48 13 63 19', '#fff', 6) + dot(71, 19, 5, '#fff') +
+    shape('M8 118Q48 104 90 118Z', '#e9eef8'));
+
+  // Contact: a wreath with a red bow
+  let leaves = '';
+  [['#14532d', 33], ['#1f7a3f', 29], ['#4f9a5c', 36]].forEach(([colour, radius], layer) => {
+    for (let i = 0; i < 26; i++) {
+      const a = (i * 360 / 26) + layer * 5;
+      leaves += "<ellipse cx='60' cy='" + (60 - radius) + "' rx='5' ry='11' fill='" + colour +
+        "' transform='rotate(" + a + " 60 60) rotate(55 60 " + (60 - radius) + ")'/>";
+    }
+  });
+  const wreath = svg(120, 124, leaves +
+    [[30, 40], [88, 35], [96, 70], [24, 76], [58, 25], [78, 91], [40, 90]]
+      .map(([x, y]) => dot(x, y, 4.5, '#e0243a') + dot(x + 6, y + 3, 3.5, '#e0243a') + dot(x - 1, y - 1, 1.3, '#ffb3bb')).join('') +
+    shape('M57 98L40 122L49 119L52 124L63 101ZM63 98L80 122L71 119L68 124L57 101Z', '#b3132a') +
+    shape('M60 96C46 80 30 86 36 98C42 108 54 102 60 96ZM60 96C74 80 90 86 84 98C78 108 66 102 60 96Z', '#d81f34',
+      "stroke='#ffd27a' stroke-width='1.5'") + dot(60, 96, 6, '#ffd27a'));
+
+  // Footer: a snowy village, repeated across the page
+  const pine = (x, y, h) => shape('M' + x + ' ' + (y - h) + 'l' + h * 0.22 + ' ' + h * 0.35 + 'h' + -h * 0.1 + 'l' + h * 0.24 +
+    ' ' + h * 0.35 + 'h' + -h * 0.12 + 'l' + h * 0.22 + ' ' + h * 0.3 + 'h' + -h * 0.92 + 'l' + h * 0.22 + ' ' + -h * 0.3 +
+    'h' + -h * 0.12 + 'l' + h * 0.24 + ' ' + -h * 0.35 + 'h' + -h * 0.1 + 'z', '#1d5c38') + dot(x, y - h, 1.6, '#eef3ff');
+  const house = (x, w, h, wall) => shape('M' + x + ' 84V' + (84 - h) + 'h' + w + 'V84Z', wall) +
+    shape('M' + (x - 5) + ' ' + (85 - h) + 'L' + (x + w / 2) + ' ' + (68 - h) + 'L' + (x + w + 5) + ' ' + (85 - h) + 'Z', '#eef3ff') +
+    shape('M' + (x + 6) + ' ' + (90 - h) + 'h8v8h-8zM' + (x + w - 14) + ' ' + (90 - h) + 'h8v8h-8z', '#ffd27a');
+  const village = svg(360, 96,
+    dot(30, 18, 1, '#fff') + dot(96, 30, 1.4, '#fff') + dot(176, 12, 1, '#fff') + dot(250, 24, 1.3, '#fff') + dot(330, 14, 1, '#fff') +
+    pine(22, 84, 46) + pine(44, 84, 30) + house(62, 40, 30, '#8c2a35') + pine(122, 84, 56) +
+    // church with a star
+    house(150, 46, 36, '#3b4a6e') + shape('M164 48V26h18v22Z', '#3b4a6e') + shape('M160 27L173 10L186 27Z', '#eef3ff') +
+    shape('M173 0l2 5 5 .3-4 3.2 1.4 5-4.400-3-4.400 3 1.4-5-4-3.200 5-.3Z', '#ffd45e') +
+    shape('M168 84V72a5 5 0 0 1 10 0v12Z', '#ffd27a') +
+    pine(216, 84, 34) + house(238, 44, 26, '#2f5d55') + pine(300, 84, 50) + house(318, 30, 22, '#8c2a35') +
+    shape('M0 82Q45 74 90 82T180 82T270 82T360 82V96H0Z', '#dfe7f7') +
+    shape('M0 90Q60 84 120 90T240 90T360 90V96H0Z', '#aebbd6'));
+
+  style.textContent +=
+    '.xmas-art{position:absolute;pointer-events:none;background:center/contain no-repeat}' +
+    '.pb-header,.series-header,.contact-header,.service-inner{position:relative}' +
+    '.xmas-sleigh{top:-48px;right:5vw;width:300px;height:84px;background-image:' + sleigh + ';animation:xmas-fly 3s ease-in-out infinite alternate}' +
+    '.xmas-tree{right:0;bottom:-8px;width:104px;height:130px;background-image:' + tree + ';filter:drop-shadow(0 0 12px rgba(255,212,94,.35))}' +
+    '.xmas-tree::after{content:"";position:absolute;inset:0;background:' + treeGlow + ' center/contain no-repeat;animation:xmas-twinkle 1.2s ease-in-out infinite alternate}' +
+    '.xmas-snowman{right:1.5vw;bottom:-56px;width:96px;height:118px;z-index:2;background-image:' + snowman + '}' +
+    '.xmas-wreath{right:0;bottom:-14px;width:112px;height:116px;background-image:' + wreath + ';filter:drop-shadow(0 6px 10px rgba(0,0,0,.45))}' +
+    '.footer{padding-top:0}' +
+    '.series-section{padding-top:2.5rem}' +
+    '.xmas-village{height:96px;margin-bottom:2.5rem;background:var(--bg) ' + village + ' repeat-x center bottom}' +
+    '@keyframes xmas-fly{from{transform:translateY(-3px) rotate(-1deg)}to{transform:translateY(5px) rotate(1deg)}}' +
+    '@media(max-width:900px){' +
+    '.xmas-sleigh{top:-40px;width:200px;height:56px}' +
+    '.xmas-tree{width:80px;height:100px}' +
+    '.xmas-snowman{right:2vw;bottom:-46px;width:76px;height:94px}' +
+    '.xmas-wreath{width:80px;height:83px;bottom:-10px}' +
+    '.xmas-village{height:72px;background-size:270px 72px}' +
+    // keep clear of the WhatsApp button, the subtitle and the carousel arrow
+    '.xmas-snowman{right:auto;left:2vw}' +
+    '.series-subtitle{padding-right:88px}' +
+    '.xmas-star{translate:-52px 0}}' +
+    '@media(prefers-reduced-motion:reduce){.xmas-sleigh,.xmas-tree::after{animation:none}}';
+
+  if (buildSection) {
+    [['.pb-header', 'xmas-sleigh'], ['.series-header', 'xmas-tree'], ['.service-inner', 'xmas-snowman'],
+      ['.contact-header', 'xmas-wreath']].forEach(([selector, name]) => {
+      const parent = document.querySelector(selector);
+      if (parent) addDecoration(parent, 'xmas-art ' + name);
+    });
+    const footer = document.querySelector('.footer');
+    if (footer) {
+      addDecoration(footer, 'xmas-village');
+      footer.prepend(footer.lastElementChild);
+    }
   }
 
   // Snowfall on the hero, skipped for visitors who prefer reduced motion
