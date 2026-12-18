@@ -707,3 +707,138 @@ document.addEventListener('DOMContentLoaded', () => {
 
   updateCartUI();
 });
+// ── Christmas theme ───────────────────────────────────
+// Set CHRISTMAS_THEME to false to remove all the decorations.
+(function () {
+  const CHRISTMAS_THEME = true;
+  if (!CHRISTMAS_THEME) return;
+
+  // Santa hat on the navbar logo
+  // Velvet cone with folds, and fur trim and pompom built from overlapping tufts
+  const tufts = (points) => points.map(([x, y, r]) =>
+    "<circle cx='" + x + "' cy='" + y + "' r='" + r + "' fill='url(#fur)'/>").join('');
+  const trim = Array.from({ length: 10 }, (_, i) => [12 + i * 4.45, 44 + (i % 2 ? 0.6 : -0.6), 5.2]);
+  const pompom = [[9, 25, 5.5], [5, 22, 3], [11, 20, 3], [14, 25, 3], [12, 29, 3], [6, 29, 3], [4, 25, 3]];
+  const hat = "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 66 52'>" +
+    "<defs>" +
+    "<linearGradient id='velvet' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='#ff5565'/>" +
+    "<stop offset='.5' stop-color='#d81f34'/><stop offset='1' stop-color='#8c0c1f'/></linearGradient>" +
+    "<radialGradient id='fur' cx='.35' cy='.3' r='.8'><stop offset='0' stop-color='#fff'/>" +
+    "<stop offset='.65' stop-color='#f1f3f8'/><stop offset='1' stop-color='#b9c1d1'/></radialGradient>" +
+    "</defs>" +
+    // cone, with the tip folding over to the left
+    "<path d='M51 44C49 23 41 6 29 5C18 5 9 11 6 22L13 23C15 19 18 17 21 18C17 26 14 35 13 44Z' fill='url(#velvet)'/>" +
+    // folds in shadow and a soft highlight
+    "<path d='M21 18C20 27 18 36 17 43C22 35 24 26 27 17ZM29 5C20 7 13 12 11 19C16 14 22 11 31 11Z' fill='#7a0718' opacity='.55'/>" +
+    "<path d='M46 38C44 25 39 15 31 10C36 19 39 28 40 39Z' fill='#fff' opacity='.28'/>" +
+    tufts(trim) + tufts(pompom) +
+    // fur flecks
+    "<path d='M14 44l2 2M23 41l1 3M32 43l2-2M41 41l1 3M49 44l2-1M7 24l2 2M11 26l1-2' " +
+    "stroke='#aab3c6' stroke-width='.9' stroke-linecap='round'/></svg>";
+  const style = document.createElement('style');
+  style.textContent =
+    '.nav-logo{position:relative}' +
+    '.nav-logo::after{content:"";position:absolute;width:28px;height:23px;top:-15px;left:-5px;transform-origin:14px 20px;' +
+    'transform:rotate(-27deg);pointer-events:none;' +
+    'background:url("data:image/svg+xml,' + encodeURIComponent(hat) + '") center/contain no-repeat}' +
+    '.snow-canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:3}';
+  document.head.appendChild(style);
+
+  const svgUrl = (svg) => 'url("data:image/svg+xml,' + encodeURIComponent(svg) + '")';
+  const addDecoration = (parent, className, css) => {
+    const el = document.createElement('div');
+    el.className = className;
+    el.setAttribute('aria-hidden', 'true');
+    if (css) el.style.cssText = css;
+    parent.appendChild(el);
+  };
+
+  // String lights under the navbar: two sets of bulbs that twinkle in turn
+  const lights = (bulbs, wire) => svgUrl(
+    "<svg xmlns='http://www.w3.org/2000/svg' width='160' height='26'>" +
+    (wire ? "<path d='M0 3Q40 13 80 3T160 3' fill='none' stroke='#3d5a45' stroke-width='1.5'/>" : '') +
+    bulbs.map(([x, y, colour]) =>
+      "<rect x='" + (x - 2.5) + "' y='" + y + "' width='5' height='4' fill='#3d5a45'/>" +
+      "<ellipse cx='" + x + "' cy='" + (y + 9) + "' rx='4' ry='6' fill='" + colour + "'/>").join('') +
+    '</svg>');
+
+  // Kerala Christmas star lantern
+  const star = svgUrl("<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'>" +
+    "<path d='M50 2L62 36L98 38L70 60L80 95L50 75L20 95L30 60L2 38L38 36Z' fill='#ffc94d' stroke='#e0243a' stroke-width='4' stroke-linejoin='round'/>" +
+    "<path d='M50 2V75M98 38L30 60M80 95L38 36M20 95L62 36M2 38L70 60' stroke='#e0243a' stroke-width='1.5' opacity='.6'/>" +
+    "<circle cx='50' cy='52' r='11' fill='#fff3c4'/></svg>");
+
+  style.textContent +=
+    '.xmas-lights{position:fixed;top:calc(var(--nav-h) - 4px);left:0;right:0;height:26px;pointer-events:none;z-index:998}' +
+    '.xmas-lights::before,.xmas-lights::after{content:"";position:absolute;inset:0;background-repeat:repeat-x;animation:xmas-twinkle 1.6s ease-in-out infinite alternate}' +
+    '.xmas-lights::before{background-image:' + lights([[20, 7, '#ff3c5f'], [100, 7, '#ffd27a']], true) + '}' +
+    '.xmas-lights::after{background-image:' + lights([[60, 2, '#A4F93F'], [140, 2, '#5ec8ff']], false) + ';animation-delay:-1.6s}' +
+    '@keyframes xmas-twinkle{from{opacity:1}to{opacity:.35}}' +
+    '.carousel-section,.nv-hero{margin-top:calc(var(--nav-h) + 22px)}' + // room for the lights
+    '.xmas-star{position:absolute;top:0;width:var(--size);z-index:4;pointer-events:none;transform-origin:top center;animation:xmas-sway 4s ease-in-out infinite alternate}' +
+    '.xmas-star::before{content:"";display:block;width:1px;height:var(--string);margin:0 auto;background:rgba(255,255,255,.35)}' +
+    '.xmas-star::after{content:"";display:block;height:var(--size);background:' + star + ' center/contain no-repeat;filter:drop-shadow(0 0 10px rgba(255,201,77,.8))}' +
+    '@keyframes xmas-sway{from{transform:rotate(-4deg)}to{transform:rotate(4deg)}}' +
+    '@media(max-width:768px){.xmas-star{scale:.7}.xmas-star-left{display:none}}' +
+    '@media(prefers-reduced-motion:reduce){.xmas-lights::before,.xmas-lights::after,.xmas-star{animation:none}}';
+
+  addDecoration(document.body, 'xmas-lights');
+  document.querySelectorAll('.carousel-section, .nv-hero').forEach((hero) => {
+    addDecoration(hero, 'xmas-star xmas-star-left', 'left:2%;--size:38px;--string:44px');
+    addDecoration(hero, 'xmas-star', 'right:12%;--size:34px;--string:36px');
+    addDecoration(hero, 'xmas-star', 'right:4%;--size:52px;--string:70px;animation-delay:-2s');
+  });
+
+  // Snowfall on the hero, skipped for visitors who prefer reduced motion
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+  document.querySelectorAll('.carousel-section, .nv-hero').forEach((hero) => {
+    const canvas = document.createElement('canvas');
+    canvas.className = 'snow-canvas';
+    canvas.setAttribute('aria-hidden', 'true');
+    hero.appendChild(canvas);
+    const ctx = canvas.getContext('2d');
+    let flakes = [], width = 0, height = 0, frame = null, last = 0;
+
+    const newFlake = () => ({
+      x: Math.random() * width,
+      y: Math.random() * height,
+      r: 1 + Math.random() * 2.2,
+      speed: 20 + Math.random() * 35, // px per second
+      phase: Math.random() * Math.PI * 2
+    });
+
+    new ResizeObserver(() => {
+      width = canvas.clientWidth;
+      height = canvas.clientHeight;
+      const ratio = window.devicePixelRatio || 1;
+      canvas.width = width * ratio;
+      canvas.height = height * ratio;
+      ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+      flakes = Array.from({ length: Math.min(110, Math.round(width / 12)) }, newFlake);
+    }).observe(canvas);
+
+    const draw = (now) => {
+      const dt = Math.min((now - last) / 1000, 0.05);
+      last = now;
+      ctx.clearRect(0, 0, width, height);
+      ctx.fillStyle = 'rgba(255, 255, 255, 0.75)';
+      ctx.beginPath();
+      flakes.forEach((f) => {
+        f.y += f.speed * dt;
+        f.x += Math.sin(now / 1000 + f.phase) * 12 * dt;
+        if (f.y > height + f.r) { f.y = -f.r; f.x = Math.random() * width; }
+        ctx.moveTo(f.x + f.r, f.y);
+        ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+      });
+      ctx.fill();
+      frame = requestAnimationFrame(draw);
+    };
+
+    // Only animate while the hero is on screen
+    new IntersectionObserver(([entry]) => {
+      cancelAnimationFrame(frame);
+      if (entry.isIntersecting) { last = performance.now(); frame = requestAnimationFrame(draw); }
+    }).observe(hero);
+  });
+})();
