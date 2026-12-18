@@ -820,6 +820,10 @@ document.addEventListener('DOMContentLoaded', () => {
     "<defs><radialGradient id='g' cx='.35' cy='.3' r='.75'><stop offset='0' stop-color='" + light + "'/>" +
     "<stop offset='1' stop-color='" + dark + "'/></radialGradient></defs>" +
     "<rect x='15' y='0' width='10' height='8' rx='2' fill='#c9a24b'/><circle cx='20' cy='26' r='19' fill='url(#g)'/>" +
+    "<circle cx='20' cy='1.5' r='2.5' fill='none' stroke='#c9a24b'/>" +
+    "<path d='M13 1v7M17 1v7M23 1v7M27 1v7' stroke='#8a6a24' stroke-width='.6'/>" +
+    "<path d='M2 25q4.5-5 9 0t9 0t9 0t9 0M3 31q17 8 34 0' fill='none' stroke='#ffe9b0' stroke-width='1.3'/>" +
+    "<path d='M8 37h.1M14 40h.1M20 41h.1M26 40h.1M32 37h.1M11 20h.1M29 20h.1' stroke='#fff3c4' stroke-width='2' stroke-linecap='round'/>" +
     "<ellipse cx='13' cy='18' rx='5' ry='3' fill='#fff' opacity='.45' transform='rotate(-35 13 18)'/></svg>");
   // Lumpy snow with a shaded underside and a few loose grains
   const drift = 'M0 7C6 3 16 2 26 4S42 8 54 5S76 0 90 3S108 8 120 6S140 2 148 4S156 8 160 7V12' +
@@ -887,6 +891,10 @@ document.addEventListener('DOMContentLoaded', () => {
     line('M14 33L5 41L0 39M19 35L15 45L9 47M40 33L49 40L56 39M36 35L42 45L49 47', '#c9924a', 3) +
     shape('M10 31C11 23 24 23 33 25L42 14C43 10 49 9 52 12L60 17C61 20 57 22 53 21L49 20L44 32C38 40 16 40 10 31Z', '#c9924a') +
     line('M46 11L43 3L37 1M43 3L46 0M50 11L53 3L59 2M53 3L52 0M11 28L6 24', '#ffe0a3', 2) +
+    shape('M11 27L4 23L10 31Z', '#f3e2c4') + shape('M44 11L38 8L43 15Z', '#a8763a') +
+    line('M0 39l-1 2M9 47l-2 1M56 39l2 2M49 47l2 1', '#3a2410', 3.5) + line('M36 24Q42 30 47 22', '#d81f34', 3) +
+    dot(38, 27, 2, '#ffd45e') + dot(43, 28, 2, '#ffd45e') + line('M20 25Q22 34 24 39', '#d81f34', 2.5) +
+    dot(18, 29, 1, '#f3e2c4') + dot(28, 31, 1, '#f3e2c4') +
     dot(50, 15, 1.3, '#201308') + (nose ? dot(60, 18, 3.2, '#ff3c5f') : dot(59, 18, 1.8, '#4a2c12')) + '</g>';
   const sleigh = svg(300, 84,
     line('M96 56Q130 62 150 44M150 44Q190 56 222 34', '#ffd27a', 1.2) +
@@ -900,6 +908,14 @@ document.addEventListener('DOMContentLoaded', () => {
     shape('M8 40C14 46 24 47 34 45H74C84 45 92 40 94 33C104 40 100 62 82 64H30C16 62 9 52 8 40Z', '#c4182d',
       "stroke='#ffd27a' stroke-width='2'") +
     line('M34 64L31 72M74 64L77 72M12 70Q16 76 26 74H92Q106 73 104 62', '#ffd27a', 3) +
+    shape('M27 17h11v10h-11z', '#3b7dd8') + line('M32.500 17v10M32.500 17q-6-7 0 0q6-7 0 0', '#ffd27a', 1.5) +
+    shape('M39 22h9v9h-9z', '#d81f34') + line('M43.500 22v9M39 26h9', '#fff', 1.2) +
+    line('M28 34q-3 6 1 9M40 36q3 4 1 8', '#1f6b3a', 1.5) +
+    dot(62, 23, 1, '#201308') + dot(68, 23, 1, '#201308') + dot(65, 26, 1.8, '#e8957a') +
+    line('M52 40H76', '#201308', 3) + shape('M61 38h6v5h-6z', '#ffd27a') +
+    line('M16 50Q30 60 50 55T86 48M24 52q-6-1-4-5t5-1M82 50q7 1 5-5t-6-2', '#ffd27a', 1.4) +
+    dot(40, 53, 2, '#ffe9b0') + dot(52, 52, 2, '#ffe9b0') + dot(64, 51, 2, '#ffe9b0') +
+    line('M130 70l8 0M134 66v8M276 68h6M279 65v6', '#ffe9b0', 1) +
     reindeer(146, 26) + reindeer(218, 12, true) +
     [[4, 66, 1.8], [2, 52, 1.2], [14, 79, 1.2], [118, 72, 1.6], [134, 60, 1], [126, 30, 1.4], [206, 66, 1.2], [288, 52, 1.5]]
       .map(([x, y, r]) => dot(x, y, r, '#ffe9b0')).join(''));
@@ -911,10 +927,20 @@ document.addEventListener('DOMContentLoaded', () => {
     ["M52 56L92 108Q72 118 52 108Q32 118 12 108Z", "M52 34L84 82Q68 91 52 82Q36 91 20 82Z", "M52 14L75 56Q64 63 52 56Q40 63 29 56Z"]
       .map((d, i) => shape(d, ['#14532d', '#1b6b39', '#238048'][i])).join('') +
     line('M36 48Q55 56 68 44M27 76Q56 90 76 68M20 101Q54 112 81 86', '#ffd27a', 2) +
+    line('M40 40l-6 8M52 36v9M64 40l6 8M34 66l-7 8M46 66l-3 9M60 66l4 9M72 66l6 8M26 92l-8 9M40 94l-3 9M54 92l1 10M68 94l4 9M80 92l7 8',
+      '#4fae6e', 1.5) +
+    line('M29 56q5 3 9 0M66 56q5 2 9 0M20 82q6 3 11-1M73 82q6 3 11 0M12 108q7 3 13-1M79 108q7 3 13 0', '#eef3ff', 3) +
+    [[42, 50], [51, 51], [61, 48], [34, 78], [44, 82], [56, 83], [66, 78], [28, 104], [40, 108], [54, 109], [68, 105], [78, 98]]
+      .map(([x, y]) => dot(x, y, 1.1, '#fff3c4')).join('') +
+    [[54, 40, '#d81f34'], [42, 68, '#ffd45e'], [66, 66, '#d81f34'], [32, 94, '#3b7dd8'], [56, 96, '#ffd45e'], [74, 98, '#d81f34']]
+      .map(([x, y, c]) => line('M' + x + ' ' + (y - 6) + 'v3', '#c9a24b', 1) + dot(x, y, 4, c) +
+        dot(x - 1.3, y - 1.3, 1.1, '#fff')).join('') +
+    line('M49 118v-9M56 120v-11', '#8a5a33', 1) +
     shape('M52 1L55.5 10L65 10.5L57.5 16.5L60 26L52 20.5L44 26L46.5 16.5L39 10.5L48.5 10Z', '#ffd45e') +
     shape('M20 116H38V130H20Z', '#c4182d') + line('M29 116V130M29 116C22 108 20 117 29 116C38 117 36 108 29 116', '#ffd27a', 2) +
     shape('M66 112H86V130H66Z', '#e9eef8') + line('M76 112V130M76 112C69 104 67 113 76 112C85 113 83 104 76 112', '#d81f34', 2) +
-    shape('M6 130Q52 121 100 130Z', '#e9eef8'));
+    shape('M6 130Q52 121 100 130Z', '#e9eef8') +
+    shape('M52 6l2 6 6 .5-5 3.500 1.500 6-4.5-3.500-4.5 3.500 1.500-6-5-3.500 6-.5Z', '#fff3c4'));
   const treeGlow = svg(104, 130, treeLights.map(([x, y], i) =>
     dot(x, y, 6, ['#ff3c5f', '#ffd27a', '#5ec8ff'][i % 3] + "' opacity='.3") +
     dot(x, y, 3, ['#ff3c5f', '#ffd27a', '#5ec8ff'][i % 3])).join(''));
@@ -931,6 +957,14 @@ document.addEventListener('DOMContentLoaded', () => {
     dot(48, 55, 2.4, '#1b2233') + dot(48, 65, 2.4, '#1b2233') +
     shape('M32 41Q48 50 64 41L65 48Q48 57 31 48Z', '#d81f34') + shape('M56 49L66 70L57 72L50 52Z', '#b3132a') +
     shape('M33 20C36 2 58 0 70 18L62 20Z', '#d81f34') + line('M34 19Q48 13 63 19', '#fff', 6) + dot(71, 19, 5, '#fff') +
+    [[41, 35], [44, 37.500], [48, 38.500], [52, 37.500], [55, 35]].map(([x, y]) => dot(x, y, 1.1, '#1b2233')).join('') +
+    dot(39, 32, 2.5, '#ffb3bb') + dot(58, 32, 2.5, '#ffb3bb') +
+    line('M38 45l-2 7M48 48v7M58 45l2 7M54 59l9-3M57 65l8-2', '#ffd27a', 2) + line('M58 72l-1 5M62 71l1 5M66 70l1 4', '#b3132a', 1.5) +
+    dot(10, 52, 5, '#2f8a4c') + dot(82, 58, 5.5, '#2f8a4c') +
+    line('M24 82Q48 92 72 82', '#6b4226', 5) + shape('M43 83h10v9h-10z', '#ffd27a') +
+    line('M32 85v11', '#d81f34', 4) + line('M32 96v6', '#b8c2d4', 2) + line('M63 86v12M59 86h8', '#b8c2d4', 3) +
+    line('M40 14Q52 6 62 14', '#8c0c1f', 2) +
+    line('M8 22v10M3 27h10M84 8v8M80 12h8M88 100v8M84 104h8', '#cfe0ff', 1.2) +
     shape('M8 118Q48 104 90 118Z', '#e9eef8'));
 
   // Contact: a wreath with a red bow
@@ -942,30 +976,51 @@ document.addEventListener('DOMContentLoaded', () => {
         "' transform='rotate(" + a + " 60 60) rotate(55 60 " + (60 - radius) + ")'/>";
     }
   });
+  for (let i = 0; i < 72; i++) {
+    const a = i * Math.PI / 36, r = 28 + (i % 3) * 6;
+    const x = 60 + r * Math.cos(a), y = 60 + r * Math.sin(a);
+    leaves += line('M' + x.toFixed(1) + ' ' + y.toFixed(1) + 'l' + (7 * Math.cos(a + 1.1)).toFixed(1) + ' ' +
+      (7 * Math.sin(a + 1.1)).toFixed(1), i % 2 ? '#8fd19a' : '#0f3d24', 1.2);
+  }
+  leaves += line('M26 62C30 40 50 28 66 30S96 48 94 66', '#ffd27a', 1.6) +
+    [[42, 30], [94, 54], [30, 90], [80, 26]].map(([x, y]) => dot(x, y, 5.5, '#f2bd45') + dot(x - 1.8, y - 1.8, 1.6, '#fff3c4')).join('') +
+    [[22, 56], [72, 96], [96, 82]].map(([x, y]) => shape('M' + x + ' ' + (y - 6) + 'l1.800 4 4.200.500-3 3 .8 4.5-3.800-2.200-3.800 2.200.8-4.5-3-3 4.200-.5Z', '#ffe08a')).join('');
   const wreath = svg(120, 124, leaves +
     [[30, 40], [88, 35], [96, 70], [24, 76], [58, 25], [78, 91], [40, 90]]
       .map(([x, y]) => dot(x, y, 4.5, '#e0243a') + dot(x + 6, y + 3, 3.5, '#e0243a') + dot(x - 1, y - 1, 1.3, '#ffb3bb')).join('') +
     shape('M57 98L40 122L49 119L52 124L63 101ZM63 98L80 122L71 119L68 124L57 101Z', '#b3132a') +
     shape('M60 96C46 80 30 86 36 98C42 108 54 102 60 96ZM60 96C74 80 90 86 84 98C78 108 66 102 60 96Z', '#d81f34',
-      "stroke='#ffd27a' stroke-width='1.5'") + dot(60, 96, 6, '#ffd27a'));
+      "stroke='#ffd27a' stroke-width='1.5'") +
+    line('M54 95Q46 90 38 93M66 95Q74 90 82 93M54 99Q47 104 42 101M66 99Q73 104 78 101', '#8c0c1f', 1.5) +
+    line('M50 108L45 117M70 108L75 117', '#ffd27a', 1) + dot(60, 96, 6, '#ffd27a') + dot(58, 94, 2, '#fff3c4'));
 
   // Footer: a snowy village, repeated across the page
   const pine = (x, y, h) => shape('M' + x + ' ' + (y - h) + 'l' + h * 0.22 + ' ' + h * 0.35 + 'h' + -h * 0.1 + 'l' + h * 0.24 +
     ' ' + h * 0.35 + 'h' + -h * 0.12 + 'l' + h * 0.22 + ' ' + h * 0.3 + 'h' + -h * 0.92 + 'l' + h * 0.22 + ' ' + -h * 0.3 +
     'h' + -h * 0.12 + 'l' + h * 0.24 + ' ' + -h * 0.35 + 'h' + -h * 0.1 + 'z', '#1d5c38') + dot(x, y - h, 1.6, '#eef3ff');
-  const house = (x, w, h, wall) => shape('M' + x + ' 84V' + (84 - h) + 'h' + w + 'V84Z', wall) +
+  const house = (x, w, h, wall) => shape('M' + (x + w - 10) + ' ' + (68 - h) + 'h6v12h-6z', '#7a4a3a') +
+    line('M' + (x + w - 7) + ' ' + (64 - h) + 'q-5-4 0-8t0-8', 'rgba(220,230,250,.45)', 2.5) + shape('M' + x + ' 84V' + (84 - h) + 'h' + w + 'V84Z', wall) +
     shape('M' + (x - 5) + ' ' + (85 - h) + 'L' + (x + w / 2) + ' ' + (68 - h) + 'L' + (x + w + 5) + ' ' + (85 - h) + 'Z', '#eef3ff') +
-    shape('M' + (x + 6) + ' ' + (90 - h) + 'h8v8h-8zM' + (x + w - 14) + ' ' + (90 - h) + 'h8v8h-8z', '#ffd27a');
+    shape('M' + (x + 6) + ' ' + (90 - h) + 'h8v8h-8zM' + (x + w - 14) + ' ' + (90 - h) + 'h8v8h-8z', '#ffd27a') +
+    line('M' + (x + 10) + ' ' + (90 - h) + 'v8M' + (x + 6) + ' ' + (94 - h) + 'h8M' + (x + w - 10) + ' ' + (90 - h) + 'v8M' +
+      (x + w - 14) + ' ' + (94 - h) + 'h8', '#7a4a10', 1) +
+    shape('M' + (x + w / 2 - 4) + ' 84v-12h8v12z', '#4a2c1c') + dot(x + w / 2 + 2, 78, .9, '#ffd27a') +
+    shape('M' + (x + w / 2) + ' ' + (74 - h) + 'l1.500 3.500 4 .5-3 2.500 1 4-3.500-2-3.500 2 1-4-3-2.500 4-.5z', '#ffd45e');
   const village = svg(360, 96,
     dot(30, 18, 1, '#fff') + dot(96, 30, 1.4, '#fff') + dot(176, 12, 1, '#fff') + dot(250, 24, 1.3, '#fff') + dot(330, 14, 1, '#fff') +
     pine(22, 84, 46) + pine(44, 84, 30) + house(62, 40, 30, '#8c2a35') + pine(122, 84, 56) +
     // church with a star
     house(150, 46, 36, '#3b4a6e') + shape('M164 48V26h18v22Z', '#3b4a6e') + shape('M160 27L173 10L186 27Z', '#eef3ff') +
-    shape('M173 0l2 5 5 .3-4 3.2 1.4 5-4.400-3-4.400 3 1.4-5-4-3.200 5-.3Z', '#ffd45e') +
+    shape('M173 0l2 5 5 .3-4 3.2 1.4 5-4.4-3-4.4 3 1.4-5-4-3.200 5-.3Z', '#ffd45e') +
     shape('M168 84V72a5 5 0 0 1 10 0v12Z', '#ffd27a') +
     pine(216, 84, 34) + house(238, 44, 26, '#2f5d55') + pine(300, 84, 50) + house(318, 30, 22, '#8c2a35') +
+    "<path d='M286 8a11 11 0 1 0 12 17a9 9 0 0 1-12-17Z' fill='#fff3c4'/>" +
+    line('M14 62h16M36 72h16M114 56h16M208 70h16M292 62h16', '#eef3ff', 1.5) +
+    line('M168 36h10M173 31v12', '#ffd27a', 1.5) +
     shape('M0 82Q45 74 90 82T180 82T270 82T360 82V96H0Z', '#dfe7f7') +
-    shape('M0 90Q60 84 120 90T240 90T360 90V96H0Z', '#aebbd6'));
+    shape('M0 90Q60 84 120 90T240 90T360 90V96H0Z', '#aebbd6') +
+    dot(106, 79, 6, '#fff') + dot(106, 70, 4.5, '#fff') + line('M102 73h8', '#d81f34', 2) + dot(105, 69, .8, '#1b2233') +
+    dot(108, 69, .8, '#1b2233') + shape('M102 66h8l-4-7z', '#d81f34'));
 
   style.textContent +=
     '.xmas-art{position:absolute;pointer-events:none;background:center/contain no-repeat}' +
@@ -991,11 +1046,67 @@ document.addEventListener('DOMContentLoaded', () => {
     '.xmas-star{translate:-52px 0}}' +
     '@media(prefers-reduced-motion:reduce){.xmas-sleigh,.xmas-tree::after{animation:none}}';
 
+  // Section dividers, a different one on each join (the hero and footer have their own)
+  const stripes = svg(24, 8, shape('M0 0H24V8H0Z', '#f4f6fb') + shape('M0 8L8 0H18L10 8Z', '#d81f34') +
+    shape('M0 0H24V1.800H0Z', '#fff', "opacity='.5'") + shape('M0 5.500H24V8H0Z', '#000', "opacity='.25'"));
+  const bow = svg(64, 44, shape('M29 22L18 42L25 39L28 43L35 24ZM35 22L46 42L39 39L36 43L29 24Z', '#a50f26') +
+    shape('M32 18C20 2 2 6 7 19C11 30 25 25 32 18ZM32 18C44 2 62 6 57 19C53 30 39 25 32 18Z', '#d81f34',
+      "stroke='#ffd27a' stroke-width='1.5'") +
+    line('M27 17Q18 10 11 13M37 17Q46 10 53 13M27 21Q19 26 13 23M37 21Q45 26 51 23', '#8c0c1f', 1.5) +
+    line('M24 40L29 27M40 40L35 27', '#ffd27a', 1) + dot(32, 19, 6, '#ffd27a') + dot(30, 17, 2, '#fff3c4'));
+  const leaf = 'M0 0C6-3 8-11 15-9C17-14 25-14 28-9C33-13 40-8 46 0C40 8 33 13 28 9C25 14 17 14 15 9C8 11 6 3 0 0Z';
+  const hollyLeaf = (turn) => "<g transform='translate(60 20) rotate(" + turn + ")'>" + shape(leaf, '#1f7a3f') +
+    line('M3 0H40M12 0l6-7M22 0l6-7M32 0l5-5M12 0l6 7M22 0l6 7M32 0l5 5', '#6fbf7f', 1) + '</g>';
+  const sprig = (flip) => "<g transform='translate(60 20) scale(" + flip + " 1)'>" +
+    line('M6 0Q34 -4 58 -10M20 -2l8-10M20 -2l10 8M34 -4l8-9M34 -4l10 7M46 -7l7-7M46 -7l9 4', '#2f8a4c', 1.6) +
+    "<ellipse cx='20' cy='11' rx='6' ry='8' fill='#8a5a33' transform='rotate(-55 20 11)'/>" +
+    line('M16 9l5-4M17 13l8-6M21 15l5-4', '#c9924a', 1.2) + dot(52, 6, 2.2, '#ffd45e') + dot(42, -15, 1.8, '#ffd45e') + '</g>';
+  const holly = svg(120, 40, sprig(1) + sprig(-1) + hollyLeaf(-4) + hollyLeaf(184) +
+    dot(55, 18, 5.5, '#e0243a') + dot(65, 17, 5.5, '#c4182d') + dot(60, 26, 5.5, '#e0243a') +
+    dot(53.5, 16.5, 1.5, '#ffb3bb') + dot(63.5, 15.5, 1.5, '#ffb3bb') + dot(58.5, 24.5, 1.5, '#ffb3bb'));
+  const icicles = svg(160, 30, "<defs><linearGradient id='i' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='#fff'/>" +
+    "<stop offset='1' stop-color='#8fc4ff'/></linearGradient></defs>" +
+    shape('M0 0H160V5Q156 6 154 16Q152 6 146 6Q141 7 138 28Q135 7 128 6Q122 5 119 13Q116 5 108 6Q103 7 100 22' +
+      'Q97 7 90 6Q84 5 81 11Q78 5 70 6Q64 7 61 30Q58 7 50 6Q45 5 42 17Q39 5 32 6Q26 7 23 23Q20 7 14 6Q9 5 7 12Q5 5 0 5Z',
+    'url(#i)') + shape('M0 0H160V4Q150 9 140 4Q128 10 116 4Q104 8 92 4Q80 10 66 4Q52 8 40 4Q26 10 14 4Q6 8 0 4Z', '#fff') +
+    line('M20 8v9M58 8v15M98 8v10M135 8v12', '#fff', 1.2) +
+    line('M48 20h6M51 17v6M126 22h6M129 19v6M80 17h4M82 15v4', '#eaf5ff', .8));
+  const bell = (x, y, turn) => "<g transform='translate(" + x + ' ' + y + ') rotate(' + turn + ")'>" +
+    dot(0, 27, 4, '#a9741a') + shape('M-15 25C-8 20-11 2 0 2S8 20 15 25Z', '#f2bd45') +
+    line('M-6 19C-6 10-4 6-1 5', '#ffe9b0', 2.5) + line('M-15 25H15', '#ffe08a', 3) +
+    line('M-10 18q5 3 10 0t10 0', '#a9741a', 1.4) + line('M-8.500 13H8.500', '#d81f34', 2) + dot(0, 1.5, 2.5, '#a9741a') + '</g>';
+  const bells = svg(90, 50, bell(30, 8, 20) + bell(60, 8, -20) +
+    shape('M45 8C36-3 24 2 28 9C32 15 41 12 45 8ZM45 8C54-3 66 2 62 9C58 15 49 12 45 8Z', '#d81f34') + dot(45, 8, 4.5, '#ff5565') +
+    shape('M42 9Q30 18 20 9Q30 6 42 9ZM48 9Q60 18 70 9Q60 6 48 9Z', '#1f7a3f') + line('M40 10L24 10M50 10L66 10', '#6fbf7f', .8) +
+    line('M41 6Q36 1 30 5M49 6Q54 1 60 5', '#8c0c1f', 1.2) + dot(42, 13, 2.8, '#e0243a') + dot(48, 13, 2.8, '#c4182d'));
+  const rule = 'linear-gradient(90deg,transparent,rgba(255,210,122,.7) 25%,rgba(255,210,122,.7) 75%,transparent)';
+
+  style.textContent +=
+    '.xmas-divider{position:relative;height:0;z-index:5;pointer-events:none}' +
+    '.xmas-divider::before,.xmas-divider::after{content:"";position:absolute;left:0;right:0}' +
+    '.xmas-ribbon::before{top:-4px;height:8px;background:' + stripes + ' repeat-x}' +
+    '.xmas-ribbon::after{top:-19px;height:44px;background:' + bow + ' center/contain no-repeat}' +
+    '.xmas-holly::before,.xmas-bells::before{top:0;height:1px;background:' + rule + '}' +
+    '.xmas-holly::after{top:-20px;height:40px;background:' + holly + ' center/contain no-repeat}' +
+    '.xmas-icicles::before{top:0;height:30px;background:' + icicles + ' repeat-x}' +
+    '.xmas-bells::after{top:-10px;left:calc(50% - 45px);width:90px;height:50px;background:' + bells + ' center/contain no-repeat;transform-origin:50% 10px;' +
+    'animation:xmas-sway 2s ease-in-out infinite alternate}' +
+    // the bow moves left on phones, clear of the sleigh
+    '@media(max-width:900px){.xmas-ribbon::after{background-position:14% center}}' +
+    '@media(prefers-reduced-motion:reduce){.xmas-bells::after{animation:none}}';
+
   if (buildSection) {
     [['.pb-header', 'xmas-sleigh'], ['.series-header', 'xmas-tree'], ['.service-inner', 'xmas-snowman'],
       ['.contact-header', 'xmas-wreath']].forEach(([selector, name]) => {
       const parent = document.querySelector(selector);
       if (parent) addDecoration(parent, 'xmas-art ' + name);
+    });
+    [['.custom-build-section', 'xmas-ribbon'], ['.prebuilts-section', 'xmas-holly'], ['.series-section', 'xmas-icicles'],
+      ['.service-section', 'xmas-bells']].forEach(([selector, name]) => {
+      const section = document.querySelector(selector);
+      if (!section) return;
+      addDecoration(section.parentElement, 'xmas-divider ' + name);
+      section.after(section.parentElement.lastElementChild);
     });
     const footer = document.querySelector('.footer');
     if (footer) {
