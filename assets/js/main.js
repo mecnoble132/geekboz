@@ -789,6 +789,91 @@ document.addEventListener('DOMContentLoaded', () => {
     addDecoration(hero, 'xmas-star', 'right:4%;--size:52px;--string:70px;animation-delay:-2s');
   });
 
+  // Below the homepage hero: pine garland, hanging baubles and snow caps
+  // Seeded random, so the artwork is the same on every visit
+  let seed = 7;
+  const rand = (min, max) => min + (seed = (seed * 16807) % 2147483647) / 2147483647 * (max - min);
+  const swag = (x) => 9 + 44 * (x / 220) * (1 - x / 220);
+
+  // Thousands of short needles in three greens, dark ones at the back
+  const needleLayer = (colour, count, spread, width) => {
+    let d = '';
+    for (let i = 0; i < count; i++) {
+      const x = rand(0, 220), y = swag(x) + rand(-spread, spread);
+      const angle = rand(0.25, 1.2) * (rand(0, 1) < 0.5 ? 1 : -1) + (rand(0, 1) < 0.25 ? Math.PI : 0);
+      const length = rand(6, 12), dx = Math.cos(angle) * length, dy = Math.sin(angle) * length;
+      // repeat strokes that cross a tile edge, so the joins do not show
+      [-220, 0, 220].forEach((shift) => {
+        if (x + shift > -14 && x + shift < 234) d += 'M' + (x + shift).toFixed(1) + ' ' + y.toFixed(1) + 'l' + dx.toFixed(1) + ' ' + dy.toFixed(1);
+      });
+    }
+    return "<path d='" + d + "' stroke='" + colour + "' stroke-width='" + width + "' stroke-linecap='round'/>";
+  };
+  const berry = (x, y, r) => "<circle cx='" + x + "' cy='" + y + "' r='" + r + "' fill='url(#b)'/>";
+  const garland = svgUrl("<svg xmlns='http://www.w3.org/2000/svg' width='220' height='44'>" +
+    "<defs><radialGradient id='b' cx='.35' cy='.3' r='.75'><stop offset='0' stop-color='#ff8a94'/>" +
+    "<stop offset='.5' stop-color='#d81f34'/><stop offset='1' stop-color='#6d0715'/></radialGradient></defs>" +
+    needleLayer('#0f3d24', 190, 7, 1.8) + needleLayer('#1f6b3a', 170, 5, 1.3) + needleLayer('#4f9a5c', 80, 3.5, 0.9) +
+    berry(104, 22, 5) + berry(113, 18, 4) + berry(112, 26, 3.5) + berry(36, 15, 3) + berry(184, 15, 3) +
+    '</svg>');
+  const bauble = (light, dark) => svgUrl("<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 46'>" +
+    "<defs><radialGradient id='g' cx='.35' cy='.3' r='.75'><stop offset='0' stop-color='" + light + "'/>" +
+    "<stop offset='1' stop-color='" + dark + "'/></radialGradient></defs>" +
+    "<rect x='15' y='0' width='10' height='8' rx='2' fill='#c9a24b'/><circle cx='20' cy='26' r='19' fill='url(#g)'/>" +
+    "<ellipse cx='13' cy='18' rx='5' ry='3' fill='#fff' opacity='.45' transform='rotate(-35 13 18)'/></svg>");
+  // Lumpy snow with a shaded underside and a few loose grains
+  const drift = 'M0 7C6 3 16 2 26 4S42 8 54 5S76 0 90 3S108 8 120 6S140 2 148 4S156 8 160 7V12' +
+    'C154 11 150 15 142 14S132 10 122 11S108 17 96 15S86 10 74 11S58 14 48 13S34 17 24 14S6 12 0 12Z';
+  const snowCap = svgUrl("<svg xmlns='http://www.w3.org/2000/svg' width='160' height='20'>" +
+    "<defs><linearGradient id='s' x1='0' y1='0' x2='0' y2='17' gradientUnits='userSpaceOnUse'>" +
+    "<stop offset='0' stop-color='#fff'/><stop offset='.55' stop-color='#e8eef9'/><stop offset='1' stop-color='#9fb0cc'/>" +
+    "</linearGradient></defs>" +
+    "<path d='" + drift + "' transform='translate(0 2.5)' fill='#000' opacity='.3'/>" +
+    "<path d='" + drift + "' fill='url(#s)'/>" +
+    "<path d='M12 7q10-3 20-1M66 5q12-4 22-1M122 8q9-3 20-3' stroke='#fff' stroke-width='2' fill='none' stroke-linecap='round'/>" +
+    "<g fill='#dfe7f5'><circle cx='44' cy='17' r='1'/><circle cx='104' cy='18' r='1.3'/><circle cx='142' cy='15' r='.8'/></g></svg>");
+
+  // Faint pattern of small Christmas shapes, each placed as [shape, x, y]
+  const shapes = {
+    flake: 'M0-6V6M-5-3L5 3M-5 3L5-3',
+    tree: 'M0-7L-5 1H-2L-6 6H6L2 1H5ZM0 6V8',
+    star: 'M0-6L1.8-2 6-1.8 3 1.2 4 5.5 0 3-4 5.5-3 1.2-6-1.8-1.8-2Z',
+    gift: 'M-5-2H5V6H-5ZM-6-2H6M0-2V6M0-2C-5-8-6-1 0-2C6-1 5-8 0-2',
+    bauble: 'M0-3a5 5 0 1 0 .1 0ZM-1.5-5h3v2h-3zM0-5v-3',
+    cane: 'M2 7V-3a3 3 0 0 0-6 0',
+    bell: 'M-6 4H6C3 2 5-6 0-6S-3 2-6 4ZM-1 6h2'
+  };
+  const placed = [['flake', 14, 14], ['tree', 48, 22], ['gift', 86, 12], ['star', 112, 40],
+    ['bauble', 20, 52], ['cane', 66, 54], ['bell', 96, 74], ['flake', 46, 84],
+    ['star', 12, 100], ['gift', 72, 104], ['tree', 110, 108]];
+  const pattern = svgUrl("<svg xmlns='http://www.w3.org/2000/svg' width='128' height='128'>" +
+    "<g fill='none' stroke='#cfe0ff' stroke-width='.9' stroke-linecap='round' stroke-linejoin='round' opacity='.06'>" +
+    placed.map(([name, x, y]) => "<path transform='translate(" + x + ' ' + y + ")' d='" + shapes[name] + "'/>").join('') +
+    "</g><g fill='#cfe0ff' opacity='.08'>" +
+    [[32, 36], [68, 30], [102, 22], [120, 74], [30, 70], [78, 82], [34, 116], [94, 122], [56, 4]]
+      .map(([x, y]) => "<circle cx='" + x + "' cy='" + y + "' r='.9'/>").join('') +
+    "</g></svg>");
+  const red = bauble('#ff6b78', '#8c0c1f'), gold = bauble('#ffe08a', '#a9741a');
+
+  style.textContent +=
+    '.xmas-garland{position:absolute;top:0;left:0;right:0;height:44px;pointer-events:none;background:' + garland + ' repeat-x}' +
+    '.xmas-bauble{position:absolute;top:-56px;width:var(--size);pointer-events:none}' +
+    '.xmas-bauble::before{content:"";display:block;width:1px;height:var(--string);margin:0 auto;background:rgba(255,255,255,.3)}' +
+    '.xmas-bauble::after{content:"";display:block;height:calc(var(--size) * 1.15);background:var(--art) center/contain no-repeat}' +
+    '.cb-steps-card{position:relative}' +
+    '.cb-steps-card::before{content:"";position:absolute;left:4px;right:4px;top:-9px;height:20px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 40px,#000 calc(100% - 40px),transparent);mask-image:linear-gradient(90deg,transparent,#000 40px,#000 calc(100% - 40px),transparent);z-index:3;pointer-events:none;background:' + snowCap + ' repeat-x}' +
+    '.custom-build-section,.series-section,.contact-section{background-image:' + pattern + '}' +
+    '@media(max-width:900px){.xmas-bauble{display:none}}';
+
+  const buildSection = document.querySelector('.custom-build-section');
+  if (buildSection) {
+    addDecoration(buildSection, 'xmas-garland');
+    const inner = buildSection.querySelector('.cb-inner');
+    [['22%', 26, 70, red], ['15%', 34, 112, gold], ['8%', 28, 86, red]].forEach(([right, size, string, art]) => {
+      addDecoration(inner, 'xmas-bauble', 'right:' + right + ';--size:' + size + 'px;--string:' + string + 'px;--art:' + art.replace(/;/g, '%3B'));
+    });
+  }
+
   // Snowfall on the hero, skipped for visitors who prefer reduced motion
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
